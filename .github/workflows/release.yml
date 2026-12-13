@@ -23,13 +23,13 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The changelog diffs versions.json against the previous v-tag.
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Generate the changelog
         run: node .github/scripts/changelog.mjs --out changelog.md
@@ -116,7 +116,7 @@ jobs:
           fi
           echo "MODRINTH_TOKEN is valid."
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           # 21 for the NeoForge universal jar, 25 for the Fabric (26.x-only) jar.
@@ -124,7 +124,7 @@ jobs:
             21
             25
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Build universal jar (NeoForge)
         run: ./gradlew build --no-daemon -Pneo_version=${{ steps.meta.outputs.neoforge }}
@@ -167,7 +167,7 @@ jobs:
       # mc-publish only publishes to platforms whose token is set, which is what
       # separates the steps.
       - name: Publish to Modrinth (NeoForge)
-        uses: Kira-NT/mc-publish@v3.3.1
+        uses: Kira-NT/mc-publish@v3.3.2
         with:
           # The immutable Modrinth project id, not the slug, so renaming the project
           # cannot break releases. It is public (the API serves it to anyone) and is
@@ -192,7 +192,7 @@ jobs:
 
       - name: Publish to Modrinth (Fabric)
         if: steps.meta.outputs.fabric_api != ''
-        uses: Kira-NT/mc-publish@v3.3.1
+        uses: Kira-NT/mc-publish@v3.3.2
         with:
           modrinth-id: ${{ vars.MODRINTH_ID || 'WklfOz03' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
@@ -211,7 +211,7 @@ jobs:
           changelog-file: changelog.md
 
       - name: Publish the GitHub release
-        uses: Kira-NT/mc-publish@v3.3.1
+        uses: Kira-NT/mc-publish@v3.3.2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: |

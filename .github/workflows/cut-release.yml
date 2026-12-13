@@ -34,15 +34,15 @@ jobs:
           echo "::error title=Wrong branch::Releases are cut from main, not ${{ github.ref_name }}."
           exit 1
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The bump script skips versions whose tag already exists, so it needs
           # the full tag list, which a shallow checkout does not have.
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Bump mod_version
         id: bump

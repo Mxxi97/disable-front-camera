@@ -24,7 +24,7 @@ jobs:
     outputs:
       matrix: ${{ steps.resolve.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: resolve
         run: |
           if [ -n "${{ inputs.targets }}" ]; then
@@ -54,19 +54,19 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJson(needs.targets.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Both toolchains, because Minecraft 1.21.x needs Java 21 and 26.x needs 25.
       # build.gradle picks the right one from the NeoForge version, so this job
       # does not need to know which is which.
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: |
             21
             25
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       # Parchment is deliberately not passed: it only affects decompiled Minecraft
       # sources during development and has no effect on the jar.
@@ -85,7 +85,7 @@ jobs:
             ./gradlew build --no-daemon -Pneo_version=${{ matrix.version }}
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.build.outcome == 'success'
         with:
           name: disable_front_camera-${{ matrix.loader }}-mc${{ matrix.minecraft }}
