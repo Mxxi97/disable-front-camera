@@ -116,7 +116,7 @@
     },
     {
       "minecraft": "26.4",
-      "neoforge": "26.4.0.33-beta",
+      "neoforge": "26.4.0.34-beta",
       "fabric": "0.169.4+26.4.1",
       "beta": true,
       "parchment": null
