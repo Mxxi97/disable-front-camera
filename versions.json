@@ -1,5 +1,5 @@
 {
-  "moddev_version": "2.0.150",
+  "moddev_version": "2.0.151",
   "fabric_loader": "0.20.1",
   "targets": [
     {
@@ -110,14 +110,21 @@
     {
       "minecraft": "26.3",
       "neoforge": "26.3.0.119",
-      "fabric": "0.169.4+26.3",
+      "fabric": "0.170.0+26.3",
       "beta": false,
       "parchment": null
     },
     {
       "minecraft": "26.4",
       "neoforge": "26.4.0.34-beta",
-      "fabric": "0.169.4+26.4.1",
+      "fabric": "0.170.0+26.4.1",
+      "beta": true,
+      "parchment": null
+    },
+    {
+      "minecraft": "26.4.1",
+      "neoforge": "26.4.1.0-beta",
+      "fabric": "0.170.0+26.4.1",
       "beta": true,
       "parchment": null
     }
