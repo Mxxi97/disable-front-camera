@@ -35,7 +35,7 @@ bump/tag/release flow.
 
 | Minecraft | NeoForge | Fabric |
 | --- | --- | --- |
-| 26.4.1 | 26.4.1.5-beta (beta) | yes |
+| 26.4.1 | 26.4.1.7-beta (beta) | yes |
 | 26.4 | 26.4.0.34-beta (beta) | yes |
 | 26.3 | 26.3.0.119 | yes |
 | 26.2 | 26.2.0.95 | yes |
@@ -52,6 +52,6 @@ bump/tag/release flow.
 | 1.21.4 | 21.4.161 | — |
 | 1.21.3 | 21.3.100 | — |
 | 1.21.2 | 21.2.1-beta (beta) | — |
-| 1.21.1 | 21.1.268 | — |
+| 1.21.1 | 21.1.269 | — |
 
 <!-- versions:end -->
