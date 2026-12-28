@@ -77,12 +77,12 @@ jobs:
         continue-on-error: true
         run: |
           if [ "${{ matrix.loader }}" = "fabric" ]; then
-            ./gradlew -p fabric build --no-daemon \
+            bash .github/scripts/gradle-retry.sh -p fabric build --no-daemon \
               -Pminecraft_version=${{ matrix.minecraft }} \
               -Pfabric_api_version=${{ matrix.version }} \
               -Ploader_version=${{ matrix.fabric_loader }}
           else
-            ./gradlew build --no-daemon -Pneo_version=${{ matrix.version }}
+            bash .github/scripts/gradle-retry.sh build --no-daemon -Pneo_version=${{ matrix.version }}
           fi
 
       - uses: actions/upload-artifact@v7

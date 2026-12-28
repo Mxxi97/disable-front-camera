@@ -127,12 +127,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Build universal jar (NeoForge)
-        run: ./gradlew build --no-daemon -Pneo_version=${{ steps.meta.outputs.neoforge }}
+        run: bash .github/scripts/gradle-retry.sh build --no-daemon -Pneo_version=${{ steps.meta.outputs.neoforge }}
 
       - name: Build universal jar (Fabric)
         if: steps.meta.outputs.fabric_api != ''
         run: |
-          ./gradlew -p fabric build --no-daemon \
+          bash .github/scripts/gradle-retry.sh -p fabric build --no-daemon \
             -Pminecraft_version=${{ steps.meta.outputs.fabric_mc }} \
             -Pfabric_api_version=${{ steps.meta.outputs.fabric_api }} \
             -Ploader_version=${{ steps.meta.outputs.fabric_loader }}
